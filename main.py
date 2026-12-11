@@ -5,16 +5,16 @@ import pandas as pd
 
 app = FastAPI()
 
-# Cargamos los datos
+# Cargar los datos
 df = pd.read_csv("titanic3.csv")
 
-# Añadimos un identificador a cada pasajero
+# Añadir un identificador a cada pasajero
 df.insert(0, "id", range(1, len(df) + 1))
 
-# Sustituimos los valores NaN por None
+# Sustituir los valores NaN por None
 df = df.astype(object).where(pd.notna(df), None)
 
-# Convertimos el DataFrame en una lista de diccionarios
+# Convertir el DataFrame en una lista de diccionarios
 pasajeros = df.to_dict(orient="records")
 
 siguiente_id = len(pasajeros) + 1
